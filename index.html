@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bolivia — Los 9 Departamentos</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Raleway:wght@300;400;500;600&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --neon-purple: #bf5fff;
+    --neon-violet: #9b30ff;
+    --neon-pink: #ff4de6;
+    --neon-lavender: #d480ff;
+    --deep-purple: #1a0033;
+    --mid-purple: #2d0060;
+    --card-bg: rgba(30, 0, 60, 0.75);
+    --text-glow: 0 0 10px #bf5fff, 0 0 20px #9b30ff, 0 0 40px #7b00ff;
+    --card-glow: 0 0 15px #bf5fff44, 0 0 30px #9b30ff33, 0 0 60px #7b00ff22;
+    --border-neon: 1px solid rgba(191, 95, 255, 0.5);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #080010;
+    font-family: 'Raleway', sans-serif;
+    color: #e8d5ff;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* ─── STAR CANVAS ─── */
+  #starfield {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ─── NEBULA LAYERS ─── */
+  .nebula {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: 0;
+    pointer-events: none;
+    animation: nebulaPulse 8s ease-in-out infinite alternate;
+  }
+  .nebula-1 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(120,0,200,0.25) 0%, transparent 70%); top: -150px; left: -150px; }
+  .nebula-2 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(200,0,150,0.2) 0%, transparent 70%); bottom: -100px; right: -100px; animation-delay: -4s; }
+  .nebula-3 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(80,0,180,0.2) 0%, transparent 70%); top: 40%; left: 40%; animation-delay: -2s; }
+
+  @keyframes nebulaPulse {
+    0%   { opacity: 0.6; transform: scale(1); }
+    100% { opacity: 1;   transform: scale(1.1); }
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 60px 20px 40px;
+  }
+
+  .header-badge {
+    display: inline-block;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    color: #d480ff;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    opacity: 0.8;
+  }
+
+  header h1 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(2rem, 6vw, 4.5rem);
+    font-weight: 900;
+    background: linear-gradient(135deg, #ffffff 0%, #e0a0ff 30%, #bf5fff 60%, #9b30ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    filter: drop-shadow(0 0 20px rgba(191,95,255,0.8));
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  header p {
+    font-size: 1rem;
+    color: rgba(232, 213, 255, 0.7);
+    letter-spacing: 0.15em;
+    font-weight: 300;
+  }
+
+  .header-line {
+    width: 200px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #bf5fff, #ff4de6, #bf5fff, transparent);
+    margin: 20px auto;
+    animation: lineGlow 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes lineGlow {
+    0%   { box-shadow: 0 0 5px #bf5fff; }
+    100% { box-shadow: 0 0 20px #ff4de6, 0 0 40px #bf5fff; }
+  }
+
+  /* ─── MAIN GRID ─── */
+  #home-view {
+    position: relative;
+    z-index: 5;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 20px 30px 60px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 32px;
+  }
+
+  /* ─── DEPARTMENT CARD ─── */
+  .dept-card {
+    background: var(--card-bg);
+    border: var(--border-neon);
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    backdrop-filter: blur(12px);
+    animation: cardIn 0.6s ease both;
+  }
+
+  .dept-card:nth-child(1)  { animation-delay: 0.05s; }
+  .dept-card:nth-child(2)  { animation-delay: 0.10s; }
+  .dept-card:nth-child(3)  { animation-delay: 0.15s; }
+  .dept-card:nth-child(4)  { animation-delay: 0.20s; }
+  .dept-card:nth-child(5)  { animation-delay: 0.25s; }
+  .dept-card:nth-child(6)  { animation-delay: 0.30s; }
+  .dept-card:nth-child(7)  { animation-delay: 0.35s; }
+  .dept-card:nth-child(8)  { animation-delay: 0.40s; }
+  .dept-card:nth-child(9)  { animation-delay: 0.45s; }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(30px) scale(0.96); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .dept-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(191,95,255,0.1) 0%, transparent 50%, rgba(255,77,230,0.08) 100%);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .dept-card::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #bf5fff, #ff4de6, #9b30ff, #bf5fff);
+    background-size: 300% 300%;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    animation: gradientShift 4s linear infinite;
+  }
+
+  .dept-card:hover::after { opacity: 1; }
+
+  @keyframes gradientShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .dept-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 60px rgba(191,95,255,0.4), 0 0 30px rgba(255,77,230,0.2), inset 0 0 30px rgba(191,95,255,0.05);
+  }
+
+  /* Card Image */
+  .card-image-wrap {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+  }
+
+  .card-image-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    filter: saturate(1.2) brightness(0.85);
+  }
+
+  .dept-card:hover .card-image-wrap img { transform: scale(1.08); }
+
+  .card-image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 30%, rgba(10,0,25,0.9) 100%);
+  }
+
+  .card-dept-number {
+    position: absolute;
+    top: 12px; right: 14px;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.65rem;
+    color: #ff4de6;
+    letter-spacing: 0.2em;
+    background: rgba(0,0,0,0.5);
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,77,230,0.4);
+  }
+
+  /* Logo badge */
+  .dept-logo {
+    position: absolute;
+    bottom: -24px; left: 20px;
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    border: 2px solid rgba(191,95,255,0.8);
+    box-shadow: 0 0 15px rgba(191,95,255,0.6), 0 0 30px rgba(191,95,255,0.3);
+    background: #1a0033;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    z-index: 5;
+    transition: box-shadow 0.3s;
+  }
+
+  .dept-card:hover .dept-logo {
+    box-shadow: 0 0 25px rgba(255,77,230,0.8), 0 0 50px rgba(191,95,255,0.5);
+  }
+
+  /* Card Body */
+  .card-body {
+    padding: 36px 20px 20px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .card-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 0 15px rgba(191,95,255,0.8);
+    margin-bottom: 6px;
+    letter-spacing: 0.05em;
+  }
+
+  .card-capital {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.62rem;
+    color: #d480ff;
+    letter-spacing: 0.25em;
+    margin-bottom: 12px;
+    opacity: 0.85;
+  }
+
+  .card-desc {
+    font-size: 0.82rem;
+    color: rgba(232, 213, 255, 0.75);
+    line-height: 1.65;
+    margin-bottom: 16px;
+  }
+
+  /* Stats row */
+  .card-stats {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .stat-pill {
+    background: rgba(191,95,255,0.12);
+    border: 1px solid rgba(191,95,255,0.35);
+    border-radius: 30px;
+    padding: 4px 12px;
+    font-size: 0.7rem;
+    color: #d480ff;
+    font-family: 'Orbitron', monospace;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  .card-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, rgba(191,95,255,0.2), rgba(155,48,255,0.15));
+    border: 1px solid rgba(191,95,255,0.6);
+    border-radius: 30px;
+    padding: 8px 20px;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.65rem;
+    color: #e0a0ff;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .card-btn:hover {
+    background: linear-gradient(135deg, rgba(191,95,255,0.4), rgba(255,77,230,0.3));
+    box-shadow: 0 0 20px rgba(191,95,255,0.5);
+    color: #fff;
+  }
+
+  .card-btn .arrow {
+    transition: transform 0.3s;
+  }
+  .dept-card:hover .card-btn .arrow { transform: translateX(4px); }
+
+  /* ─── DETAIL VIEW ─── */
+  #detail-view {
+    display: none;
+    position: relative;
+    z-index: 5;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 30px 80px;
+  }
+
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(191,95,255,0.1);
+    border: 1px solid rgba(191,95,255,0.4);
+    border-radius: 30px;
+    padding: 10px 24px;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.65rem;
+    color: #d480ff;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-bottom: 40px;
+    transition: all 0.3s;
+  }
+
+  .back-btn:hover {
+    background: rgba(191,95,255,0.25);
+    box-shadow: 0 0 20px rgba(191,95,255,0.4);
+    color: #fff;
+    transform: translateX(-4px);
+  }
+
+  .detail-hero {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    height: 400px;
+    margin-bottom: 40px;
+    border: var(--border-neon);
+    box-shadow: 0 0 40px rgba(191,95,255,0.3);
+  }
+
+  .detail-hero img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: saturate(1.3) brightness(0.75);
+  }
+
+  .detail-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 20%, rgba(8,0,16,0.95) 100%);
+    display: flex;
+    align-items: flex-end;
+    padding: 40px;
+  }
+
+  .detail-hero-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.8rem, 5vw, 3.5rem);
+    font-weight: 900;
+    background: linear-gradient(135deg, #fff 0%, #e0a0ff 40%, #bf5fff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 20px rgba(191,95,255,0.9));
+    line-height: 1;
+  }
+
+  .detail-logo-big {
+    font-size: 3.5rem;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 0 20px rgba(255,77,230,0.8));
+  }
+
+  /* Info grid */
+  .detail-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+  }
+
+  @media (max-width: 700px) {
+    .detail-content { grid-template-columns: 1fr; }
+  }
+
+  .detail-panel {
+    background: var(--card-bg);
+    border: var(--border-neon);
+    border-radius: 20px;
+    padding: 28px;
+    backdrop-filter: blur(12px);
+  }
+
+  .detail-panel h3 {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: #ff4de6;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255,77,230,0.25);
+  }
+
+  .detail-panel p {
+    font-size: 0.9rem;
+    color: rgba(232,213,255,0.85);
+    line-height: 1.8;
+  }
+
+  .detail-stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .detail-stat {
+    background: rgba(191,95,255,0.08);
+    border: 1px solid rgba(191,95,255,0.25);
+    border-radius: 14px;
+    padding: 14px;
+    text-align: center;
+  }
+
+  .detail-stat .value {
+    font-family: 'Orbitron', monospace;
+    font-size: 1rem;
+    color: #bf5fff;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(191,95,255,0.6);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .detail-stat .label {
+    font-size: 0.68rem;
+    color: rgba(232,213,255,0.55);
+    letter-spacing: 0.05em;
+  }
+
+  .highlights-list {
+    list-style: none;
+  }
+
+  .highlights-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(191,95,255,0.1);
+    font-size: 0.85rem;
+    color: rgba(232,213,255,0.8);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .highlights-list li::before {
+    content: '✦';
+    color: #ff4de6;
+    font-size: 0.6rem;
+    flex-shrink: 0;
+    text-shadow: 0 0 8px #ff4de6;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #080010; }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(#bf5fff, #ff4de6); border-radius: 3px; }
+
+  /* Animated neon border on hover */
+  @keyframes neonBorderSpin {
+    0%   { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(360deg); }
+  }
+
+  /* Twinkle */
+  @keyframes twinkle {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.2; }
+  }
+
+  /* Nav dots */
+  .nav-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 30px;
+  }
+
+  .nav-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(191,95,255,0.3);
+    border: 1px solid rgba(191,95,255,0.5);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .nav-dot.active {
+    background: #bf5fff;
+    box-shadow: 0 0 10px #bf5fff, 0 0 20px #9b30ff;
+    transform: scale(1.3);
+  }
+
+  /* Title decoration */
+  .title-deco {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+  .deco-star { color: #ff4de6; font-size: 0.7rem; animation: twinkle 1.5s ease-in-out infinite; }
+  .deco-star:nth-child(3) { animation-delay: 0.5s; }
+</style>
+</head>
+<body>
+
+<canvas id="starfield"></canvas>
+<div class="nebula nebula-1"></div>
+<div class="nebula nebula-2"></div>
+<div class="nebula nebula-3"></div>
+
+<header>
+  <div class="header-badge">✦ Exploración Andina ✦</div>
+  <div class="title-deco">
+    <span class="deco-star">★</span>
+    <h1>Bolivia</h1>
+    <span class="deco-star">★</span>
+  </div>
+  <div class="header-line"></div>
+  <p>Los Nueve Departamentos del Corazón de Sudamérica</p>
+</header>
+
+<!-- HOME VIEW -->
+<section id="home-view">
+  <div class="grid" id="cards-grid"></div>
+</section>
+
+<!-- DETAIL VIEW -->
+<section id="detail-view">
+  <button class="back-btn" onclick="goHome()">
+    ← &nbsp; Volver al menú principal
+  </button>
+  <div class="detail-hero">
+    <img id="detail-img" src="" alt="">
+    <div class="detail-hero-overlay">
+      <div>
+        <div class="detail-logo-big" id="detail-logo"></div>
+        <div class="detail-hero-title" id="detail-title"></div>
+      </div>
+    </div>
+  </div>
+  <div class="detail-content">
+    <div class="detail-panel">
+      <h3>📍 Descripción General</h3>
+      <p id="detail-desc"></p>
+    </div>
+    <div class="detail-panel">
+      <h3>📊 Datos Clave</h3>
+      <div class="detail-stat-grid" id="detail-stats"></div>
+    </div>
+  </div>
+  <div class="detail-content">
+    <div class="detail-panel">
+      <h3>✦ Principales Atractivos</h3>
+      <ul class="highlights-list" id="detail-highlights"></ul>
+    </div>
+    <div class="detail-panel">
+      <h3>🌿 Datos Curiosos</h3>
+      <p id="detail-facts"></p>
+    </div>
+  </div>
+</section>
+
+<script>
+// ─── STARFIELD ───
+const canvas = document.getElementById('starfield');
+const ctx = canvas.getContext('2d');
+let stars = [];
+
+function resizeCanvas() {
+  canvas.width  = window.innerWidth;
+  canvas.height = document.body.scrollHeight || window.innerHeight;
+}
+
+function initStars() {
+  stars = [];
+  const count = Math.floor((canvas.width * canvas.height) / 2200);
+  for (let i = 0; i < count; i++) {
+    const hue = Math.random() > 0.7 ? `hsla(${280 + Math.random()*80},100%,85%,` : 'rgba(255,255,255,';
+    stars.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.6 + 0.2,
+      alpha: Math.random(),
+      speed: Math.random() * 0.005 + 0.001,
+      phase: Math.random() * Math.PI * 2,
+      hue
+    });
+  }
+}
+
+function drawStars() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const t = Date.now() * 0.001;
+  stars.forEach(s => {
+    const a = 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(t * s.speed * 60 + s.phase));
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = s.hue + a + ')';
+    ctx.fill();
+    // Glow for bigger stars
+    if (s.r > 1.2) {
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r * 2.5, 0, Math.PI * 2);
+      const g = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 2.5);
+      g.addColorStop(0, s.hue + a * 0.5 + ')');
+      g.addColorStop(1, s.hue + '0)');
+      ctx.fillStyle = g;
+      ctx.fill();
+    }
+  });
+  requestAnimationFrame(drawStars);
+}
+
+resizeCanvas(); initStars(); drawStars();
+window.addEventListener('resize', () => { resizeCanvas(); initStars(); });
+
+// ─── DATA ───
+const departments = [
+  {
+    id: 'lapaz',
+    name: 'La Paz',
+    capital: 'La Paz (Sede de Gobierno)',
+    logo: '🏔️',
+    number: '01',
+    image: 'foto1.jpg',
+    color: '#7b2fff',
+    shortDesc: 'Capital administrativa de Bolivia, sede del gobierno y corazón político del país andino.',
+    fullDesc: 'La Paz es el departamento más poblado de Bolivia y alberga la sede del gobierno nacional. Situada entre los 3.640 m.s.n.m., es una de las capitales más altas del mundo. Su geografía es imponente: desde los helados picos del Illimani hasta los valles subtropicales de los Yungas. La ciudad se despliega en un cañón andino rodeado de montañas nevadas, ofreciendo paisajes únicos en el planeta.',
+    stats: [
+      { value: '2.8M', label: 'Habitantes' },
+      { value: '133,985', label: 'km²' },
+      { value: '3,640m', label: 'Altitud' },
+      { value: '20', label: 'Provincias' }
+    ],
+    highlights: ['Teleférico urbano más alto del mundo', 'Valle de la Luna (formaciones lunares)', 'Mercado de las Brujas', 'Lago Titicaca (compartido con Perú)', 'Nevado Huayna Potosí 6.088m', 'Tiwanaku (ciudad milenaria)'],
+    facts: 'La Paz cuenta con el sistema de teleférico urbano más extenso y alto del mundo, conectando la ciudad con El Alto. También alberga el Lago Titicaca, el lago navegable más alto del planeta a 3.810 m.s.n.m.'
+  },
+  {
+    id: 'santacruz',
+    name: 'Santa Cruz',
+    capital: 'Santa Cruz de la Sierra',
+    logo: '🌿',
+    number: '02',
+    image: 'foto2.jpg',
+    color: '#00cc66',
+    shortDesc: 'Motor económico de Bolivia, con exuberante naturaleza amazónica y el mayor crecimiento del país.',
+    fullDesc: 'Santa Cruz de la Sierra es la ciudad más grande y el motor económico de Bolivia. Este departamento combina modernidad urbana con vastas extensiones de selva amazónica y el gran Pantanal. Es el principal productor de soya, caña de azúcar y ganadería del país. Su clima cálido, su dinamismo empresarial y su diversidad cultural la convierten en el polo más importante del oriente boliviano.',
+    stats: [
+      { value: '3.3M', label: 'Habitantes' },
+      { value: '370,621', label: 'km²' },
+      { value: '416m', label: 'Altitud' },
+      { value: '15', label: 'Provincias' }
+    ],
+    highlights: ['Parque Nacional Amboró', 'Misiones Jesuíticas de Chiquitos (UNESCO)', 'Pantanal boliviano', 'Jardín Botánico de Santa Cruz', 'Laguna Volcán (Concepción)', 'Carnaval cruceño'],
+    facts: 'Santa Cruz alberga las Misiones Jesuíticas de Chiquitos, declaradas Patrimonio de la Humanidad por la UNESCO. Es también el departamento con mayor crecimiento demográfico y económico de Bolivia en las últimas décadas.'
+  },
+  {
+    id: 'cochabamba',
+    name: 'Cochabamba',
+    capital: 'Cochabamba',
+    logo: '🌸',
+    number: '03',
+    image: 'foto3.jpg',
+    color: '#ff6b35',
+    shortDesc: 'El granero de Bolivia, conocida como la "Ciudad Jardín" por su eterno clima primaveral.',
+   fullDesc: 'Cochabamba, apodada "La Llajta" o "Ciudad Jardín", goza de un clima primaveral durante todo el año. Es el principal centro agrícola de Bolivia y la ciudad con más restaurantes per cápita del país, siendo conocida como la capital gastronómica. Sus fértiles valles producen la mayoría de los alimentos que consume el país.',
+    stats: [
+      { value: '2.0M', label: 'Habitantes' },
+      { value: '55,631', label: 'km²' },
+      { value: '2,558m', label: 'Altitud' },
+      { value: '16', label: 'Provincias' }
+    ],
+    highlights: ['Cristo de la Concordia (más grande que el de Río)', 'Parque Nacional Carrasco', 'Lago Corani', 'Laguna Alalay', 'Palacio de Portales (estilo francés)', 'Feria de Quillacollo'],
+    facts: 'El Cristo de la Concordia de Cochabamba mide 34.2 metros y es más alto que el Cristo Redentor de Río de Janeiro. Además, Cochabamba es considerada la capital gastronómica de Bolivia por su amplia y deliciosa oferta culinaria.'
+  },
+  {
+    id: 'potosi',
+    name: 'Potosí',
+    capital: 'Potosí',
+    logo: '⛏️',
+    number: '04',
+    image: 'foto4.jpg',
+    color: '#c0a000',
+    shortDesc: 'Ciudad Colonial Patrimonio de la Humanidad, hogar del legendario Cerro Rico que financió imperios.',
+    fullDesc: 'Potosí fue la ciudad más grande y rica del mundo en el siglo XVII, cuando su plata financió el Imperio Español. El legendario Cerro Rico, "que come hombres", produjo más de la mitad de toda la plata del mundo durante tres siglos. Hoy es Patrimonio de la Humanidad y conserva una arquitectura colonial impresionante.',
+    stats: [
+      { value: '828K', label: 'Habitantes' },
+      { value: '118,218', label: 'km²' },
+      { value: '3,967m', label: 'Altitud' },
+      { value: '16', label: 'Provincias' }
+    ],
+    highlights: ['Cerro Rico (Mina colonial activa)', 'Casa de la Moneda (Patrimonio UNESCO)', 'Salar de Uyuni (el más grande del mundo)', 'Laguna Colorada (flamencos rosados)', 'Laguna Verde', 'Termas de Polques'],
+    facts: 'El Salar de Uyuni, ubicado en Potosí, es el salar más grande del mundo con 10.582 km². También contiene el 50-70% de las reservas mundiales conocidas de litio, convirtiéndolo en uno de los lugares más estratégicos del planeta.'
+  },
+  {
+    id: 'oruro',
+    name: 'Oruro',
+    capital: 'Oruro',
+    logo: '🎭',
+    number: '05',
+    image: 'foto5.jpg',
+    color: '#ff4d4d',
+    shortDesc: 'Capital del Folklore Boliviano, sede del Carnaval más famoso declarado Patrimonio de la Humanidad.',
+    fullDesc: 'Oruro es conocida mundialmente por su Carnaval, declarado Obra Maestra del Patrimonio Oral e Intangible de la Humanidad por la UNESCO. La Diablada y otras danzas folclóricas hacen de este evento el más importante de Bolivia. La ciudad también destaca por su riqueza mineral y su altiplano majestuoso.',
+    stats: [
+      { value: '534K', label: 'Habitantes' },
+      { value: '53,588', label: 'km²' },
+      { value: '3,706m', label: 'Altitud' },
+      { value: '16', label: 'Provincias' }
+    ],
+    highlights: ['Carnaval de Oruro (UNESCO)', 'La Diablada (danza icónica)', 'Lago Poopó (lago salado)', 'Parque Nacional Sajama (volcán más alto de Bolivia)', 'Santuario de la Virgen del Socavón', 'Minas de estaño'],
+    facts: 'El Carnaval de Oruro reúne más de 48 comparsas y 28.000 bailarines en un desfile de casi 20 horas. Fue proclamado Obra Maestra del Patrimonio Oral e Intangible de la Humanidad por la UNESCO en 2001.'
+  },
+  {
+    id: 'chuquisaca',
+    name: 'Chuquisaca',
+    capital: 'Sucre (Capital Constitucional)',
+    logo: '⚖️',
+    number: '06',
+    image: 'foto6.jpg',
+    color: '#ffffff',
+    shortDesc: 'Capital Constitucional de Bolivia, ciudad blanca Colonial y cuna de la independencia boliviana.',
+    fullDesc: 'Sucre, la capital constitucional de Bolivia, es conocida como "La Ciudad Blanca" por sus edificios coloniales pintados de blanco. Fue aquí donde se proclamó la independencia de Bolivia el 6 de agosto de 1825. Es sede del Tribunal Supremo de Justicia y alberga la Universidad Mayor Real y Pontificia de San Francisco Xavier, la primera de Sudamérica.',
+    stats: [
+      { value: '638K', label: 'Habitantes' },
+      { value: '51,524', label: 'km²' },
+      { value: '2,750m', label: 'Altitud' },
+      { value: '10', label: 'Provincias' }
+    ],
+    highlights: ['Sucre (Ciudad Blanca - UNESCO)', 'Casa de la Libertad (sitio histórico)', 'Catedral Metropolitana', 'Cal Orcko (mayor concentración de huellas de dinosaurios)', 'Museo de Arte Indígena ASUR', 'Tarabuco (mercado indígena)'],
+    facts: 'En los alrededores de Sucre se encuentra Cal Orcko, la pared de roca con la mayor concentración de huellas de dinosaurios del mundo: más de 5.000 huellas de 294 individuos de 8 especies diferentes en una pared de 80 metros de alto.'
+  },
+  {
+    id: 'tarija',
+    name: 'Tarija',
+    capital: 'Tarija',
+    logo: '🍇',
+    number: '07',
+    image: 'foto7.jpg',
+    color: '#9b59b6',
+    shortDesc: 'La capital viñatería de Bolivia, conocida por sus vinos de altura y su cultura chapaca única.',
+    fullDesc: 'Tarija, apodada "La Andalucía de Bolivia", es famosa por sus viñedos de altura y su excelente vino. Su clima templado y sus valles fértiles la hacen única en el país. La cultura "chapaca" tiene raíces en la tradición española y produce tradiciones, música y festividades únicas. Es también uno de los principales productores de gas natural.',
+    stats: [
+      { value: '583K', label: 'Habitantes' },
+      { value: '37,623', label: 'km²' },
+      { value: '1,866m', label: 'Altitud' },
+      { value: '6', label: 'Provincias' }
+    ],
+    highlights: ['Valle Central de Tarija (viñedos)', 'Reserva Nacional de Flora y Fauna Tariquía', 'Ciudad de Tarija (estilo andaluz)', 'Fiesta de San Roque', 'Cañón del río Pilaya', 'Bodega Kohlberg (turismo vitivinícola)'],
+    facts: 'Tarija produce el 80% del vino boliviano y sus bodegas a más de 1.600 m.s.n.m. hacen vinos únicos de alta montaña. Sus reservas de gas natural son las más importantes de Bolivia y la convierten en un departamento estratégico para la economía nacional.'
+  },
+  {
+    id: 'beni',
+    name: 'Beni',
+    capital: 'Trinidad',
+    logo: '🐊',
+    number: '08',
+    image: 'foto8.jpg',
+    color: '#00bcd4',
+    shortDesc: 'El paraíso amazónico de Bolivia, con la mayor biodiversidad del país y vastas llanuras tropicales.',
+    fullDesc: 'El Beni es el reino de la naturaleza salvaje boliviana. Con más del 60% de su territorio cubierto por selvas amazónicas y sabanas tropicales, alberga una biodiversidad extraordinaria: caimanes, jaguares, delfines rosados y miles de especies de aves. Sus ríos son las principales vías de comunicación en este departamento de difícil acceso.',
+    stats: [
+      { value: '476K', label: 'Habitantes' },
+      { value: '213,564', label: 'km²' },
+      { value: '237m', label: 'Altitud' },
+      { value: '8', label: 'Provincias' }
+    ],
+    highlights: ['Reserva de Biosfera Beni (UNESCO)', 'Parque Nacional Noel Kempff Mercado', 'Río Mamoré (navegable)', 'Laguna Suárez', 'Misiones jesuíticas de Moxos', 'Delfines rosados del Amazonas'],
+    facts: 'El Beni alberga la Reserva de la Biosfera del Beni, declarada por la UNESCO, con más de 135.000 hectáreas de ecosistemas únicos. El departamento es hogar del delfín rosado o boto, uno de los delfines de río más grandes del mundo.'
+  },
+  {
+    id: 'pando',
+    name: 'Pando',
+    capital: 'Cobija',
+    logo: '🌳',
+    number: '09',
+    image: 'foto9.jpg',
+    color: '#4caf50',
+    shortDesc: 'El departamento más pequeño y remoto, corazón de la selva amazónica boliviana con biodiversidad única.',
+    fullDesc: 'Pando es el departamento menos poblado y más remoto de Bolivia, cubierto casi en su totalidad por selva amazónica virgen. Limita con Brasil y Perú, y su principal riqueza es la castaña amazónica (nuez de Brasil) que es el principal producto de exportación de la región. Sus ríos son las principales vías de comunicación.',
+    stats: [
+      { value: '110K', label: 'Habitantes' },
+      { value: '63,827', label: 'km²' },
+      { value: '290m', label: 'Altitud' },
+      { value: '5', label: 'Provincias' }
+    ],
+    highlights: ['Reserva Nacional de Vida Silvestre Amazónica Manuripi', 'Río Acre (frontera con Brasil)', 'Castañales (nuez amazónica)', 'Cobija (ciudad trifrónteriza)', 'Laguna Bahia', 'Selva virgen intacta'],
+    facts: 'Pando es el mayor productor de castaña amazónica (nuez de Brasil) de Bolivia, un producto 100% silvestre que se recolecta de los árboles del bosque sin talarlos, convirtiéndose en un modelo de aprovechamiento sostenible del bosque amazónico.'
+  }
+];
+
+// ─── RENDER CARDS ───
+function renderCards() {
+  const grid = document.getElementById('cards-grid');
+  grid.innerHTML = '';
+  departments.forEach((d, i) => {
+    const card = document.createElement('div');
+    card.className = 'dept-card';
+    card.innerHTML = `
+      <div class="card-image-wrap">
+        <img src="${d.image}" alt="${d.name}" onerror="this.src='https://picsum.photos/seed/${d.id}/600/400'">
+        <div class="card-image-overlay"></div>
+        <span class="card-dept-number">DEPT ${d.number}</span>
+        <div class="dept-logo">${d.logo}</div>
+      </div>
+      <div class="card-body">
+        <div class="card-title">${d.name}</div>
+        <div class="card-capital">${d.capital}</div>
+        <div class="card-desc">${d.shortDesc}</div>
+        <div class="card-stats">
+          <span class="stat-pill">👥 ${d.stats[0].value}</span>
+          <span class="stat-pill">📐 ${d.stats[1].value} km²</span>
+          <span class="stat-pill">⛰️ ${d.stats[2].value}</span>
+        </div>
+        <button class="card-btn" onclick="showDetail('${d.id}')">
+          Explorar <span class="arrow">→</span>
+        </button>
+      </div>
+    `;
+    card.addEventListener('click', (e) => {
+      if (!e.target.classList.contains('card-btn') && !e.target.closest('.card-btn')) {
+        showDetail(d.id);
+      }
+    });
+    grid.appendChild(card);
+  });
+}
+
+// ─── SHOW DETAIL ───
+function showDetail(id) {
+  const d = departments.find(x => x.id === id);
+  if (!d) return;
+
+  document.getElementById('detail-img').src = d.image;
+  document.getElementById('detail-img').onerror = function() { this.src = `https://picsum.photos/seed/${d.id}/1100/400`; };
+  document.getElementById('detail-logo').textContent = d.logo;
+  document.getElementById('detail-title').textContent = d.name;
+  document.getElementById('detail-desc').textContent = d.fullDesc;
+  document.getElementById('detail-facts').textContent = d.facts;
+
+  const statsEl = document.getElementById('detail-stats');
+  statsEl.innerHTML = d.stats.map(s => `
+    <div class="detail-stat">
+      <span class="value">${s.value}</span>
+      <span class="label">${s.label}</span>
+    </div>
+  `).join('');
+
+  const hlEl = document.getElementById('detail-highlights');
+  hlEl.innerHTML = d.highlights.map(h => `<li>${h}</li>`).join('');
+
+  document.getElementById('home-view').style.display  = 'none';
+  document.getElementById('detail-view').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Resize canvas for new content
+  setTimeout(() => { resizeCanvas(); }, 100);
+}
+
+// ─── GO HOME ───
+function goHome() {
+  document.getElementById('detail-view').style.display = 'none';
+  document.getElementById('home-view').style.display   = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(() => { resizeCanvas(); }, 100);
+}
+
+renderCards();
+</script>
+</body>
+</html>
